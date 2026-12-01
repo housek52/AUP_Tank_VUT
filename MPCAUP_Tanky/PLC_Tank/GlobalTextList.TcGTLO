@@ -116,6 +116,11 @@
               <l n="LanguageTexts" t="ArrayList" />
             </o>
             <o>
+              <v n="TextID">"396"</v>
+              <v n="TextDefault">"MIXING TIME"</v>
+              <l n="LanguageTexts" t="ArrayList" />
+            </o>
+            <o>
               <v n="TextID">"612"</v>
               <v n="TextDefault">"Mixing time [min]"</v>
               <l n="LanguageTexts" t="ArrayList" />
@@ -148,6 +153,11 @@
             <o>
               <v n="TextID">"687"</v>
               <v n="TextDefault">"Opened"</v>
+              <l n="LanguageTexts" t="ArrayList" />
+            </o>
+            <o>
+              <v n="TextID">"234"</v>
+              <v n="TextDefault">"PASTERY TIME"</v>
               <l n="LanguageTexts" t="ArrayList" />
             </o>
             <o>

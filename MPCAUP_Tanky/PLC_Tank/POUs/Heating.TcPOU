@@ -1,5 +1,5 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
-<TcPlcObject Version="1.1.0.1" ProductVersion="3.1.4024.13">
+<TcPlcObject Version="1.1.0.1" ProductVersion="3.1.4026.18">
   <POU Name="Heating" Id="{67bfd793-3f9c-4f6b-ac3b-8ac7d5e1f5d7}" SpecialFunc="None">
     <Declaration><![CDATA[FUNCTION_BLOCK Heating
 VAR_INPUT
@@ -14,6 +14,7 @@ VAR_IN_OUT
 	Heater : THeater;
 END_VAR
 VAR
+	pastery_time : TIME := T#10MS;
 	pidParameters : ST_CTRL_PID_PARAMS;
 END_VAR
 ]]></Declaration>
@@ -84,6 +85,7 @@ END_VAR
     // if request to run in automatic mode -> set auto request to heat to 1, if not request to heat 0
     // commands should be sets to false after their processing
     IF HeatingPhase.State.AutCtrl THEN
+		pastery_time := T#10ms;
         IF HeatingPhase.Cmd.StartAut AND HeatingPhase.State.Idle AND NOT Heater.State.GenErr THEN
             HeatingPhase.State.Idle    := FALSE;
             HeatingPhase.State.Running := TRUE;
@@ -107,7 +109,7 @@ END_VAR
     //after that done state should be setted to 1
     Heater.ThresholdTimer(
         IN := HeatingPhase.State.Running AND (ABS(HeatingPhase.WaterTemp - HeatingPhase.ParamReqTemp) <= 1.0),
-        PT := T#10S);
+        PT := pastery_time*1000);
 
     // time spent in the band, in seconds (for visualization)
     HeatingPhase.fTime := DINT_TO_INT(TIME_TO_DINT(Heater.ThresholdTimer.ET) / 1000);
@@ -131,6 +133,9 @@ END_VAR
     // Running - start heating  
     // Idle - stop heating
     // Pause - stop heating (alternative is hold actual temp)
+	IF Global.Tank1.Mixer.State.Err THEN
+		HeatingPhase.Cmd.PauseMan := TRUE;
+	END_IF
     
     IF HeatingPhase.State.Running AND Heater.State.GenErr THEN
         HeatingPhase.State.Running := FALSE;
@@ -153,19 +158,5 @@ END_IF;
 
 doEnabled := diEnabled;]]></ST>
     </Implementation>
-    <LineIds Name="Heating">
-      <LineId Id="72" Count="1" />
-      <LineId Id="86" Count="6" />
-      <LineId Id="122" Count="5" />
-      <LineId Id="141" Count="5" />
-      <LineId Id="224" Count="0" />
-      <LineId Id="275" Count="2" />
-      <LineId Id="170" Count="7" />
-      <LineId Id="183" Count="3" />
-      <LineId Id="281" Count="1" />
-      <LineId Id="189" Count="0" />
-      <LineId Id="204" Count="0" />
-      <LineId Id="9" Count="0" />
-    </LineIds>
   </POU>
 </TcPlcObject>
