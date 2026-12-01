@@ -40,8 +40,8 @@ ioHeatStruct.PID(
 	eMode := E_CTRL_MODE.eCTRL_MODE_ACTIVE, // automatic mode of PID component
 	stParams := pidParameters);
 
-//ioHeatStruct.State.HeatingOut := ioHeatStruct.PID.fOut;
-ioHeatStruct.State.HeatingOut := 40;
+ioHeatStruct.State.HeatingOut := ioHeatStruct.PID.fOut;
+//ioHeatStruct.State.HeatingOut := 40;
 	 
 {region "Manual/Automat"}
 // switching state of engine - automatic or manual control (default state is manual)
