@@ -20,7 +20,7 @@ VAR CONSTANT
 END_VAR
 ]]></Declaration>
     <Implementation>
-      <ST><![CDATA[pidParameters.fKp := 11.188; //P
+      <ST><![CDATA[pidParameters.fKp := 9; //P 11.188
 pidParameters.tTn := T#16.4762S; //I
 // pidParameters.tTv := T#0.5S; //D
 pidParameters.tCtrlCycleTime := T#200MS;
